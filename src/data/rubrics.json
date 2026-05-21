@@ -1,0 +1,26 @@
+[
+  {
+    "rap": "RAP 1",
+    "zoneId": "1",
+    "title": "Diagnostico y Linea Base",
+    "criteria": ["Completitud del inventario", "Evaluacion de infraestructura", "Mapeo de recursos", "Justificacion diagnostica"]
+  },
+  {
+    "rap": "RAP 2",
+    "zoneId": "2",
+    "title": "Planeacion y Programacion",
+    "criteria": ["Coherencia del presupuesto", "Programacion sanitaria", "Ordenes de trabajo", "Justificacion de proveedores"]
+  },
+  {
+    "rap": "RAP 3",
+    "zoneId": "3",
+    "title": "Analitica Ganadera",
+    "criteria": ["Precision de calculo", "Interpretacion", "Calidad del dashboard", "Conclusiones basadas en datos"]
+  },
+  {
+    "rap": "RAP 4",
+    "zoneId": "4",
+    "title": "Mejoramiento",
+    "criteria": ["Analisis causal", "Calidad del plan", "Viabilidad", "Relacion con diagnostico y analitica"]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "bienvenida",
+    "context": "bienvenida",
+    "title": "Bienvenida",
+    "message": "Bienvenido a LVOGS. Inicia por la Zona 1 para diagnosticar la finca antes de planear acciones."
+  },
+  {
+    "id": "avance",
+    "context": "avance",
+    "title": "Avance",
+    "message": "Tu progreso se guarda localmente. Cada actividad completada suma XP y acerca nuevas zonas."
+  },
+  {
+    "id": "zona-bloqueada",
+    "context": "zona-bloqueada",
+    "title": "Zona bloqueada",
+    "message": "Esta zona aun esta bloqueada. Completa la zona anterior para desbloquear el siguiente reto."
+  },
+  {
+    "id": "logro",
+    "context": "logro",
+    "title": "Logro",
+    "message": "Buen avance. Tus insignias muestran las habilidades que vas consolidando en el laboratorio."
+  },
+  {
+    "id": "error-suave",
+    "context": "error-suave",
+    "title": "Revisa el dato",
+    "message": "No pasa nada. Verifica la informacion ingresada y vuelve a intentarlo."
+  },
+  {
+    "id": "zona",
+    "context": "zona",
+    "title": "Zona RAP",
+    "message": "Lee los momentos pedagogicos y avanza en orden. Los simuladores completos llegaran en una fase posterior."
+  }
+]

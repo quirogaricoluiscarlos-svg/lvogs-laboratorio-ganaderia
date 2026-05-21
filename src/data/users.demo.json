@@ -1,0 +1,184 @@
+[
+  {
+    "id": "usr-apr-001",
+    "name": "Laura Aprendiz",
+    "document": "1002456789",
+    "email": "aprendiz.demo@lvogs.local",
+    "password": "Aprendiz123",
+    "role": "aprendiz",
+    "fichaId": "fic-001",
+    "initialXp": 1180,
+    "initialLevel": 5,
+    "lastAccess": "2026-05-20",
+    "demoProgress": {
+      "zones": {
+        "1": { "status": "completada", "progress": 100, "completedAt": "2026-05-14" },
+        "2": { "status": "completada", "progress": 100, "completedAt": "2026-05-16" },
+        "3": { "status": "completada", "progress": 100, "completedAt": "2026-05-18" },
+        "4": { "status": "completada", "progress": 100, "completedAt": "2026-05-20" }
+      },
+      "xp": 1180,
+      "level": 5,
+      "badges": ["diagnosticador-agudo", "planificador-eficiente", "ojo-analitico", "maestro-mejora", "ganadero-integral", "elite-sostenible"],
+      "lastActivity": "Plan Integral completado",
+      "evidences": {
+        "1": { "resumenInventario": "Inventario completo de El Porvenir.", "conclusionDiagnostica": "Linea base suficiente para priorizar agua e infraestructura.", "savedAt": "2026-05-14" },
+        "2": { "presupuesto": "Programacion operativa con ajuste sanitario.", "recomendaciones": "Priorizar compras criticas y proveedores locales.", "savedAt": "2026-05-16" },
+        "3": { "indicadoresCriticos": "Mortalidad de terneros y margen.", "conclusionesAnaliticas": "Los indicadores justifican intervencion sanitaria.", "savedAt": "2026-05-18" },
+        "4": { "causaRaizSeleccionada": "Baja calidad de agua y rutina deficiente.", "conclusionFinal": "Plan de mejora viable con seguimiento mensual.", "savedAt": "2026-05-20" }
+      }
+    }
+  },
+  {
+    "id": "usr-apr-002",
+    "name": "Andres Pardo",
+    "document": "1002456790",
+    "email": "andres.pardo@lvogs.local",
+    "password": "Aprendiz123",
+    "role": "aprendiz",
+    "fichaId": "fic-001",
+    "initialXp": 240,
+    "initialLevel": 2,
+    "lastAccess": "2026-05-19",
+    "demoProgress": {
+      "zones": {
+        "1": { "status": "completada", "progress": 100, "completedAt": "2026-05-15" },
+        "2": { "status": "en progreso", "progress": 35 },
+        "3": { "status": "bloqueada", "progress": 0 },
+        "4": { "status": "bloqueada", "progress": 0 }
+      },
+      "xp": 240,
+      "level": 2,
+      "badges": ["diagnosticador-agudo"],
+      "lastActivity": "Planeacion iniciada",
+      "evidences": {
+        "1": { "resumenInventario": "Inventario base con observaciones.", "conclusionDiagnostica": "Requiere completar infraestructura.", "savedAt": "2026-05-15" }
+      }
+    }
+  },
+  {
+    "id": "usr-apr-003",
+    "name": "Mariana Lopez",
+    "document": "1002456791",
+    "email": "mariana.lopez@lvogs.local",
+    "password": "Aprendiz123",
+    "role": "aprendiz",
+    "fichaId": "fic-001",
+    "initialXp": 520,
+    "initialLevel": 3,
+    "lastAccess": "2026-05-20",
+    "demoProgress": {
+      "zones": {
+        "1": { "status": "completada", "progress": 100, "completedAt": "2026-05-12" },
+        "2": { "status": "completada", "progress": 100, "completedAt": "2026-05-17" },
+        "3": { "status": "en progreso", "progress": 45 },
+        "4": { "status": "bloqueada", "progress": 0 }
+      },
+      "xp": 520,
+      "level": 3,
+      "badges": ["diagnosticador-agudo", "planificador-eficiente"],
+      "lastActivity": "Indicadores calculados",
+      "evidences": {
+        "1": { "resumenInventario": "Linea base consistente.", "conclusionDiagnostica": "Prioridades claras.", "savedAt": "2026-05-12" },
+        "2": { "presupuesto": "Presupuesto balanceado.", "recomendaciones": "Ajustar sanidad preventiva.", "savedAt": "2026-05-17" }
+      }
+    }
+  },
+  {
+    "id": "usr-apr-004",
+    "name": "Felipe Rojas",
+    "document": "1002456792",
+    "email": "felipe.rojas@lvogs.local",
+    "password": "Aprendiz123",
+    "role": "aprendiz",
+    "fichaId": "fic-002",
+    "initialXp": 0,
+    "initialLevel": 1,
+    "lastAccess": "2026-05-08",
+    "riskOverride": "rojo",
+    "demoProgress": {
+      "zones": {
+        "1": { "status": "disponible", "progress": 0 },
+        "2": { "status": "bloqueada", "progress": 0 },
+        "3": { "status": "bloqueada", "progress": 0 },
+        "4": { "status": "bloqueada", "progress": 0 }
+      },
+      "xp": 0,
+      "level": 1,
+      "badges": [],
+      "lastActivity": "Sin actividad reciente",
+      "evidences": {}
+    }
+  },
+  {
+    "id": "usr-apr-005",
+    "name": "Diana Caceres",
+    "document": "1002456793",
+    "email": "diana.caceres@lvogs.local",
+    "password": "Aprendiz123",
+    "role": "aprendiz",
+    "fichaId": "fic-002",
+    "initialXp": 780,
+    "initialLevel": 4,
+    "lastAccess": "2026-05-18",
+    "demoProgress": {
+      "zones": {
+        "1": { "status": "completada", "progress": 100, "completedAt": "2026-05-11" },
+        "2": { "status": "completada", "progress": 100, "completedAt": "2026-05-13" },
+        "3": { "status": "completada", "progress": 100, "completedAt": "2026-05-18" },
+        "4": { "status": "en progreso", "progress": 30 }
+      },
+      "xp": 780,
+      "level": 4,
+      "badges": ["diagnosticador-agudo", "planificador-eficiente", "ojo-analitico"],
+      "lastActivity": "Plan de mejora iniciado",
+      "evidences": {
+        "1": { "resumenInventario": "Diagnostico completo.", "savedAt": "2026-05-11" },
+        "2": { "presupuesto": "Planeacion completa.", "savedAt": "2026-05-13" },
+        "3": { "conclusionesAnaliticas": "Tablero configurado.", "savedAt": "2026-05-18" }
+      }
+    }
+  },
+  {
+    "id": "usr-apr-006",
+    "name": "Nicolas Vera",
+    "document": "1002456794",
+    "email": "nicolas.vera@lvogs.local",
+    "password": "Aprendiz123",
+    "role": "aprendiz",
+    "fichaId": "fic-002",
+    "initialXp": 110,
+    "initialLevel": 1,
+    "lastAccess": "2026-05-10",
+    "demoProgress": {
+      "zones": {
+        "1": { "status": "en progreso", "progress": 45 },
+        "2": { "status": "bloqueada", "progress": 0 },
+        "3": { "status": "bloqueada", "progress": 0 },
+        "4": { "status": "bloqueada", "progress": 0 }
+      },
+      "xp": 110,
+      "level": 1,
+      "badges": [],
+      "lastActivity": "Inventario parcial",
+      "evidences": {}
+    }
+  },
+  {
+    "id": "usr-ins-001",
+    "name": "Carlos Instructor",
+    "document": "79456123",
+    "email": "instructor.demo@lvogs.local",
+    "password": "Instructor123",
+    "role": "instructor",
+    "fichas": ["fic-001", "fic-002"]
+  },
+  {
+    "id": "usr-adm-001",
+    "name": "Admin LVOGS",
+    "document": "900001",
+    "email": "admin.demo@lvogs.local",
+    "password": "Admin123",
+    "role": "administrador"
+  }
+]

@@ -1,0 +1,92 @@
+CREATE TABLE users (
+  id VARCHAR(40) PRIMARY KEY,
+  name VARCHAR(160) NOT NULL,
+  document VARCHAR(40) UNIQUE NOT NULL,
+  email VARCHAR(180) UNIQUE NOT NULL,
+  password_hash TEXT,
+  role VARCHAR(30) NOT NULL CHECK (role IN ('aprendiz', 'instructor', 'administrador')),
+  status VARCHAR(30) NOT NULL DEFAULT 'activo',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE fichas (
+  id VARCHAR(40) PRIMARY KEY,
+  code VARCHAR(40) UNIQUE NOT NULL,
+  name VARCHAR(160) NOT NULL,
+  program VARCHAR(220) NOT NULL,
+  center VARCHAR(220) NOT NULL,
+  instructor_id VARCHAR(40) REFERENCES users(id),
+  status VARCHAR(30) NOT NULL DEFAULT 'activa',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE users
+ADD COLUMN ficha_id VARCHAR(40) REFERENCES fichas(id);
+
+CREATE TABLE progress (
+  id VARCHAR(40) PRIMARY KEY,
+  user_id VARCHAR(40) NOT NULL REFERENCES users(id),
+  zones JSONB NOT NULL DEFAULT '{}',
+  xp INTEGER NOT NULL DEFAULT 0,
+  level INTEGER NOT NULL DEFAULT 1,
+  last_activity TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE evidences (
+  id VARCHAR(40) PRIMARY KEY,
+  user_id VARCHAR(40) NOT NULL REFERENCES users(id),
+  zone_id INTEGER NOT NULL,
+  rap VARCHAR(30) NOT NULL,
+  summary TEXT,
+  payload JSONB NOT NULL DEFAULT '{}',
+  status VARCHAR(30) NOT NULL DEFAULT 'entregada',
+  saved_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE decision_logs (
+  id VARCHAR(40) PRIMARY KEY,
+  user_id VARCHAR(40) NOT NULL REFERENCES users(id),
+  zone_id INTEGER,
+  scenario TEXT NOT NULL,
+  decision TEXT NOT NULL,
+  consequence TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE badges (
+  id VARCHAR(80) PRIMARY KEY,
+  name VARCHAR(160) NOT NULL,
+  description TEXT,
+  rule TEXT
+);
+
+CREATE TABLE user_badges (
+  user_id VARCHAR(40) NOT NULL REFERENCES users(id),
+  badge_id VARCHAR(80) NOT NULL REFERENCES badges(id),
+  unlocked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, badge_id)
+);
+
+CREATE TABLE reports (
+  id VARCHAR(40) PRIMARY KEY,
+  user_id VARCHAR(40) REFERENCES users(id),
+  title VARCHAR(220) NOT NULL,
+  status VARCHAR(30) NOT NULL DEFAULT 'borrador',
+  payload JSONB NOT NULL DEFAULT '{}',
+  generated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE activity_logs (
+  id VARCHAR(40) PRIMARY KEY,
+  log_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  user_id VARCHAR(40) REFERENCES users(id),
+  user_name VARCHAR(160),
+  role VARCHAR(30),
+  action VARCHAR(120) NOT NULL,
+  module VARCHAR(120) NOT NULL,
+  detail TEXT
+);

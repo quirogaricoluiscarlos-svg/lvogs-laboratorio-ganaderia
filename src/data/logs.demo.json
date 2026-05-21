@@ -1,0 +1,56 @@
+[
+  {
+    "id": "log-001",
+    "date": "2026-05-20 08:10",
+    "user": "Laura Aprendiz",
+    "role": "aprendiz",
+    "action": "Inicio de sesion",
+    "module": "Login",
+    "detail": "Acceso demo correcto al dashboard aprendiz."
+  },
+  {
+    "id": "log-002",
+    "date": "2026-05-20 08:45",
+    "user": "Carlos Instructor",
+    "role": "instructor",
+    "action": "Exportacion de reporte",
+    "module": "Panel Instructor",
+    "detail": "Exporto seguimiento de ficha 2874010."
+  },
+  {
+    "id": "log-003",
+    "date": "2026-05-20 09:20",
+    "user": "Admin LVOGS",
+    "role": "administrador",
+    "action": "Creacion de usuario",
+    "module": "Panel Administrador",
+    "detail": "Registro demo de aprendiz para validacion academica."
+  },
+  {
+    "id": "log-004",
+    "date": "2026-05-20 10:05",
+    "user": "Admin LVOGS",
+    "role": "administrador",
+    "action": "Actualizacion de ficha",
+    "module": "Gestion de fichas",
+    "detail": "Cambio de estado demo en ficha 2874011."
+  },
+  {
+    "id": "log-005",
+    "date": "2026-05-20 10:32",
+    "user": "Felipe Rojas",
+    "role": "aprendiz",
+    "action": "Intento fallido de acceso",
+    "module": "Login",
+    "detail": "Clave demo incorrecta."
+  },
+  {
+    "id": "log-006",
+    "date": "2026-05-20 11:15",
+    "user": "Admin LVOGS",
+    "role": "administrador",
+    "action": "Cambio de estado",
+    "module": "Usuarios",
+    "detail": "Usuario demo marcado como inactivo en almacenamiento local."
+  }
+]

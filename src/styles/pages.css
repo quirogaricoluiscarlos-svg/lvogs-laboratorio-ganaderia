@@ -1,0 +1,93 @@
+.hero-panel {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  color: var(--color-white);
+  background:
+    linear-gradient(135deg, rgb(0 48 77 / 96%), rgb(0 120 50 / 92%)),
+    var(--color-deep-blue);
+}
+
+.hero-panel h1,
+.hero-panel p {
+  color: var(--color-white);
+}
+
+.hero-panel p {
+  max-width: 64ch;
+}
+
+.page-title {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.page-title p {
+  max-width: 72ch;
+}
+
+.login-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field label {
+  color: var(--color-deep-blue);
+  font-weight: 800;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-deep-blue);
+  background: var(--color-white);
+}
+
+.zone-map {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.zone-tile {
+  min-height: 124px;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+}
+
+.zone-tile strong {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-deep-blue);
+}
+
+.technical-note {
+  padding: var(--space-4);
+  border-left: 5px solid var(--color-yellow);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+}
+
+@media (max-width: 640px) {
+  .hero-panel {
+    padding: var(--space-5);
+  }
+
+  .zone-map {
+    grid-template-columns: 1fr;
+  }
+}

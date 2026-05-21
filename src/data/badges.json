@@ -1,0 +1,62 @@
+[
+  {
+    "id": "diagnosticador-agudo",
+    "name": "Diagnosticador Agudo",
+    "description": "Levanta una linea base completa y ordenada.",
+    "xpRequired": 0
+  },
+  {
+    "id": "planificador-eficiente",
+    "name": "Planificador Eficiente",
+    "description": "Programa recursos y actividades productivas sostenibles.",
+    "xpRequired": 150
+  },
+  {
+    "id": "ojo-analitico",
+    "name": "Ojo Analitico",
+    "description": "Interpreta indicadores productivos, sanitarios y ambientales.",
+    "xpRequired": 300
+  },
+  {
+    "id": "maestro-mejora",
+    "name": "Maestro de la Mejora",
+    "description": "Propone correctivos coherentes con el diagnostico.",
+    "xpRequired": 450
+  },
+  {
+    "id": "guardian-hato",
+    "name": "Guardian del Hato",
+    "description": "Prioriza bienestar, sanidad y buenas practicas ganaderas.",
+    "xpRequired": 550
+  },
+  {
+    "id": "financista-verde",
+    "name": "Financista Verde",
+    "description": "Relaciona sostenibilidad con decisiones economicas responsables.",
+    "xpRequired": 650
+  },
+  {
+    "id": "resiliente",
+    "name": "Resiliente",
+    "description": "Reformula decisiones ante riesgos de la finca laboratorio.",
+    "xpRequired": 750
+  },
+  {
+    "id": "mentor",
+    "name": "Mentor",
+    "description": "Comparte recomendaciones tecnicas con claridad.",
+    "xpRequired": 850
+  },
+  {
+    "id": "ganadero-integral",
+    "name": "Ganadero Integral",
+    "description": "Conecta diagnostico, planeacion, analitica y mejoramiento.",
+    "xpRequired": 950
+  },
+  {
+    "id": "elite-sostenible",
+    "name": "Elite Sostenible",
+    "description": "Completa la ruta formativa con desempeno sobresaliente.",
+    "xpRequired": 1100
+  }
+]

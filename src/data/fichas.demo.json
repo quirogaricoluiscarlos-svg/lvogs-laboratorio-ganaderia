@@ -1,0 +1,22 @@
+[
+  {
+    "id": "fic-001",
+    "code": "2874010",
+    "name": "Ficha 2874010",
+    "program": "Produccion ganadera sostenible",
+    "center": "Centro Agropecuario SENA",
+    "instructorId": "usr-ins-001",
+    "apprentices": 3,
+    "averageProgress": 58
+  },
+  {
+    "id": "fic-002",
+    "code": "2874011",
+    "name": "Ficha 2874011",
+    "program": "Gestion de operaciones ganaderas",
+    "center": "Centro Agropecuario SENA",
+    "instructorId": "usr-ins-001",
+    "apprentices": 3,
+    "averageProgress": 36
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "rap-1",
+    "rap": "RAP 1",
+    "zoneId": 1,
+    "zoneName": "Zona 1 - Linea Base",
+    "title": "Reconociendo la Finca Modelo",
+    "objective": "Diagnosticar la finca El Porvenir mediante inventario ganadero, evaluacion de infraestructura, mapeo de recursos y justificacion de una linea base tecnica.",
+    "chiguiHint": "Observa primero el inventario, el agua y los recursos disponibles. La planeacion depende de una linea base confiable.",
+    "moments": [
+      "Activacion",
+      "Contextualizacion",
+      "Conceptual",
+      "Procedimental",
+      "Toma de decisiones",
+      "Evidencia",
+      "Retroalimentacion"
+    ]
+  },
+  {
+    "id": "rap-2",
+    "rap": "RAP 2",
+    "zoneId": 2,
+    "zoneName": "Zona 2 - Planeacion",
+    "title": "Planeando la Produccion Sostenible",
+    "objective": "Programar actividades productivas, sanitarias, reproductivas y financieras a partir de la linea base de El Porvenir.",
+    "chiguiHint": "Relaciona presupuesto, sanidad, reproduccion y clima. Una buena planeacion convierte el diagnostico en acciones viables.",
+    "moments": [
+      "Activacion",
+      "Contextualizacion",
+      "Conceptual",
+      "Procedimental",
+      "Toma de decisiones",
+      "Evidencia",
+      "Retroalimentacion"
+    ]
+  },
+  {
+    "id": "rap-3",
+    "rap": "RAP 3",
+    "zoneId": 3,
+    "zoneName": "Zona 3 - Analitica Ganadera",
+    "title": "Leyendo los Datos del Hato",
+    "objective": "Calcular, analizar e interpretar indicadores productivos y reproductivos para comparar metas contra resultados y tomar decisiones basadas en datos.",
+    "chiguiHint": "Los numeros hablan cuando se calculan bien. Compara meta, resultado y tendencia antes de decidir.",
+    "moments": [
+      "Activacion",
+      "Contextualizacion",
+      "Conceptual",
+      "Procedimental",
+      "Toma de decisiones",
+      "Evidencia",
+      "Retroalimentacion"
+    ]
+  },
+  {
+    "id": "rap-4",
+    "rap": "RAP 4",
+    "zoneId": 4,
+    "zoneName": "Zona 4 - Mejoramiento",
+    "title": "Ajustando la Finca con Mejora Continua",
+    "objective": "Identificar causas raiz, priorizar correctivos y formular un plan de mejora viable, sostenible y articulado con diagnostico, planeacion y analitica.",
+    "chiguiHint": "Una mejora real corrige causas, no sintomas. Prioriza acciones viables, medibles y sostenibles.",
+    "moments": [
+      "Activacion",
+      "Contextualizacion",
+      "Conceptual",
+      "Procedimental",
+      "Toma de decisiones",
+      "Evidencia",
+      "Retroalimentacion"
+    ]
+  }
+]
