@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>LVOGS — Mapa de Proceso</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#3B6D11;--gl:#EAF3DE;--gb:#C0DD97;--a:#185FA5;--al:#E6F1FB;--ab:#B5D4F4;--am:#854F0B;--aml:#FAEEDA;--r:#A32D2D;--rl:#FCEBEB;--gr:#5F5E5A;--grl:#F1EFE8;--bg:#fafaf8;--card:#fff;--brd:rgba(0,0,0,0.1);--tx:#2C2C2A;--tx2:#5F5E5A}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);font-size:14px}
+header{background:var(--g);color:#fff;padding:1.25rem 2rem;display:flex;gap:1rem;align-items:flex-start}
+.hlogo{background:rgba(255,255,255,.2);border-radius:8px;padding:8px 14px;font-size:22px;font-weight:700;flex-shrink:0}
+.htxt h1{font-size:19px;font-weight:600}
+.htxt p{font-size:12px;opacity:.85;margin-top:2px}
+.hbar{background:rgba(255,255,255,.25);height:5px;border-radius:3px;margin-top:10px;width:100%}
+.hbarfill{background:#fff;height:5px;border-radius:3px;transition:width .4s}
+.hlbl{font-size:11px;opacity:.85;margin-top:3px}
+.tabs{display:flex;gap:0;background:var(--grl);border-bottom:1px solid var(--brd);padding:0 1.5rem}
+.tab{padding:9px 16px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--tx2);border-bottom:2px solid transparent}
+.tab:hover{color:var(--tx)}
+.tab.on{color:var(--g);border-bottom-color:var(--g)}
+.wrap{max-width:1080px;margin:0 auto;padding:1.5rem}
+.sec{display:none}.sec.on{display:block}
+/* stats */
+.sbar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem}
+.sc{background:var(--card);border:1px solid var(--brd);border-radius:8px;padding:.85rem;text-align:center}
+.scn{font-size:26px;font-weight:700}.scl{font-size:11px;color:var(--tx2);margin-top:1px}
+.sg .scn{color:var(--g)}.sa .scn{color:var(--a)}.sam .scn{color:var(--am)}.sr .scn{color:var(--r)}
+/* fases */
+.fgrid{display:flex;flex-direction:column;gap:16px}
+.fase{border-radius:10px;border:1px solid var(--brd);background:var(--card);overflow:hidden}
+.fhdr{padding:.9rem 1.1rem;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.fnum{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0}
+.finfo h3{font-size:14px;font-weight:600}.finfo p{font-size:11px;margin-top:1px}
+.fstats{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px}
+.fbar{width:72px;height:4px;border-radius:2px;background:rgba(0,0,0,.08)}
+.fbarfill{height:4px;border-radius:2px;transition:width .3s}
+.ftog{font-size:11px;color:var(--tx2);transition:transform .2s}
+.ftog.op{transform:rotate(90deg)}
+.fbody{display:none;padding:0 1.1rem .9rem;border-top:1px solid var(--brd)}
+.fbody.op{display:block}
+.sprint{margin-top:10px}
+.stitle{font-size:11px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.ci{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.04)}
+.ci:last-child{border-bottom:none}
+.ci input{width:15px;height:15px;accent-color:var(--g);flex-shrink:0;margin-top:2px;cursor:pointer}
+.ci label{font-size:13px;cursor:pointer;line-height:1.5;flex:1}
+.ci.done label{text-decoration:line-through;color:var(--tx2)}
+.tag{font-size:10px;font-weight:500;padding:1px 5px;border-radius:3px;flex-shrink:0}
+.tfe{background:var(--al);color:var(--a)}.tbe{background:var(--aml);color:var(--am)}
+.tdb{background:var(--rl);color:var(--r)}.tux{background:#EEEDFE;color:#3C3489}
+.tcont{background:var(--gl);color:var(--g)}.tint{background:var(--grl);color:var(--gr)}
+/* colores por fase */
+.f0 .fnum{background:var(--grl);color:var(--gr)}.f0 .fbarfill{background:var(--gr)}.f0 .finfo p{color:var(--gr)}
+.f1 .fnum{background:var(--al);color:var(--a)}.f1 .fbarfill{background:var(--a)}.f1 .finfo p{color:var(--a)}
+.f2 .fnum{background:var(--gl);color:var(--g)}.f2 .fbarfill{background:var(--g)}.f2 .finfo p{color:var(--g)}
+.f3 .fnum{background:var(--aml);color:var(--am)}.f3 .fbarfill{background:var(--am)}.f3 .finfo p{color:var(--am)}
+.f4 .fnum{background:var(--rl);color:var(--r)}.f4 .fbarfill{background:var(--r)}.f4 .finfo p{color:var(--r)}
+/* medios */
+.msec h3{font-size:14px;font-weight:600;margin-bottom:10px;padding-bottom:5px;border-bottom:1px solid var(--brd);margin-top:1.5rem}
+.msec h3:first-child{margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;padding:7px 9px;background:var(--grl);font-weight:500;font-size:11px;color:var(--tx2)}
+td{padding:7px 9px;border-bottom:1px solid var(--brd);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.fn{font-family:monospace;font-size:11px;background:var(--grl);padding:1px 5px;border-radius:3px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.dok{background:var(--g)}.dpend{background:#D3D1C7}
+/* arch */
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.acard{background:var(--card);border:1px solid var(--brd);border-radius:10px;padding:1rem}
+.acard h4{font-size:13px;font-weight:600;margin-bottom:7px}
+.acard li{font-size:12px;color:var(--tx2);padding:2px 0;list-style:none;display:flex;gap:5px}
+.acard li::before{content:"→";color:var(--g);flex-shrink:0}
+.savebtn{background:var(--g);color:#fff;border:none;padding:7px 18px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;margin-bottom:1.2rem}
+.savenote{font-size:11px;color:var(--tx2);margin-left:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hlogo">🐄</div>
+  <div class="htxt" style="flex:1">
+    <h1>LVOGS — Laboratorio Virtual de Operaciones Ganaderas Sostenibles</h1>
+    <p>SENA · Centro Agroindustrial del Meta · Competencia 220601070 · 240 h</p>
+    <div class="hbar"><div class="hbarfill" id="gb" style="width:0%"></div></div>
+    <p class="hlbl" id="gl">Cargando...</p>
+  </div>
+</header>
+<div class="tabs">
+  <button class="tab on" onclick="showTab('checklist',this)">📋 Lista de Chequeo</button>
+  <button class="tab" onclick="showTab('medios',this)">🎬 Inventario de Medios</button>
+  <button class="tab" onclick="showTab('arch',this)">🏗️ Arquitectura</button>
+</div>
+<div class="wrap">
+
+<div class="sec on" id="sec-checklist">
+  <button class="savebtn" onclick="save()">💾 Guardar progreso</button>
+  <span class="savenote" id="sn"></span>
+  <div class="sbar">
+    <div class="sc sg"><div class="scn" id="sDone">0</div><div class="scl">Completados</div></div>
+    <div class="sc sa"><div class="scn" id="sTotal">0</div><div class="scl">Total tareas</div></div>
+    <div class="sc sam"><div class="scn" id="sPct">0%</div><div class="scl">Avance</div></div>
+    <div class="sc sr"><div class="scn" id="sPend">0</div><div class="scl">Pendientes</div></div>
+  </div>
+  <div class="fgrid" id="fg"></div>
+</div>
+
+<div class="sec" id="sec-medios">
+  <p style="font-size:13px;color:var(--tx2);margin-bottom:1rem">
+    Deposita cada archivo con el nombre <strong>exacto</strong> en la ruta indicada dentro de <code>media/</code>. La plataforma lo carga automáticamente.
+  </p>
+  <div id="mc"></div>
+</div>
+
+<div class="sec" id="sec-arch">
+  <div class="agrid">
+    <div class="acard"><h4>🖥️ Frontend</h4><ul>
+      <li>React 18 + TypeScript</li><li>Vite (bundler)</li><li>Tailwind CSS</li>
+      <li>React Router v6</li><li>Leaflet.js (mapas)</li><li>Recharts (gráficos)</li>
+      <li>jsPDF (exportar PDF)</li><li>html-docx-js (Word)</li><li>SheetJS (Excel)</li>
+      <li>PWA + IndexedDB / Dexie.js</li>
+    </ul></div>
+    <div class="acard"><h4>⚙️ Backend</h4><ul>
+      <li>FastAPI (Python 3.11+)</li><li>PostgreSQL</li><li>SQLAlchemy ORM</li>
+      <li>JWT + bcrypt (auth)</li><li>xAPI TinCan (trazabilidad)</li>
+      <li>LTI 1.3 (Zajuna)</li><li>Alembic (migraciones)</li>
+    </ul></div>
+    <div class="acard"><h4>📁 Carpetas de medios</h4><ul>
+      <li>media/videos/zona1/</li><li>media/videos/zona2/</li><li>media/videos/zona3/</li>
+      <li>media/videos/zona4/</li><li>media/videos/transversal/</li>
+      <li>media/animaciones/zona*/</li><li>media/recorridos360/</li><li>media/placeholders/</li>
+    </ul></div>
+    <div class="acard"><h4>👤 Roles</h4><ul>
+      <li>Aprendiz — experiencia inmersiva</li>
+      <li>Instructor — panel pedagógico</li>
+      <li>Administrador — panel técnico</li>
+    </ul></div>
+    <div class="acard"><h4>🎮 Gamificación</h4><ul>
+      <li>XP por zona (100–200 pts)</li><li>10 insignias desbloqueables</li>
+      <li>5 niveles de experiencia</li><li>Eventos dinámicos globales</li>
+      <li>Bitácora de decisiones</li>
+    </ul></div>
+    <div class="acard"><h4>📄 Motor documental</h4><ul>
+      <li>JSON estructurado por zona</li><li>Ensamblado al finalizar Z4</li>
+      <li>Exporta PDF + Word + Excel</li><li>Firma digital simulada</li>
+      <li>Editor en línea previo</li>
+    </ul></div>
+  </div>
+</div>
+
+</div>
+<script>
+const F=[
+  {id:'f0',cls:'f0',n:'0',t:'Fase 0 — Preparación',d:'4 semanas',sp:[
+    {t:'Equipo y entorno',items:[
+      {id:'a01',l:'Conformar equipo: desarrollador FE, BE, diseñador UI/UX, experto ganadero',tg:'tint'},
+      {id:'a02',l:'Configurar repositorio Git con ramas main / dev / feat/*',tg:'tint'},
+      {id:'a03',l:'Configurar CI/CD básico (GitHub Actions)',tg:'tint'},
+      {id:'a04',l:'Validar acceso a servidor PostgreSQL y entorno Python 3.11+',tg:'tdb'},
+      {id:'a05',l:'Instalar extensiones VSCode: ESLint, Prettier, Python, Tailwind IntelliSense',tg:'tint'},
+    ]},
+    {t:'Documentación base',items:[
+      {id:'a06',l:'Revisar y aprobar INVENTARIO_MEDIOS.md con el equipo',tg:'tcont'},
+      {id:'a07',l:'Definir backlog priorizado con estimaciones (MoSCoW)',tg:'tint'},
+      {id:'a08',l:'Crear matriz de riesgos inicial',tg:'tint'},
+      {id:'a09',l:'Validar guiones RAP 1 con experto ganadero',tg:'tcont'},
+    ]}
+  ]},
+  {id:'f1',cls:'f1',n:'I',t:'Fase I — Fundación Técnica',d:'6 semanas — Sprint 0 + 2 sprints',sp:[
+    {t:'Sprint 0 — Scaffold',items:[
+      {id:'b01',l:'Inicializar React + TypeScript + Vite en /frontend',tg:'tfe'},
+      {id:'b02',l:'Configurar Tailwind CSS y sistema de diseño (colores SENA, tipografía)',tg:'tfe'},
+      {id:'b03',l:'Configurar React Router v6 con rutas protegidas por rol',tg:'tfe'},
+      {id:'b04',l:'Crear contextos globales: UsuarioContext, ProgresoContext, XPContext',tg:'tfe'},
+      {id:'b05',l:'Inicializar FastAPI en /backend con estructura de carpetas',tg:'tbe'},
+      {id:'b06',l:'Configurar PostgreSQL: crear BD lvogs_db, usuario lvogs_admin',tg:'tdb'},
+      {id:'b07',l:'Crear modelos SQLAlchemy: Usuario, Ficha, Progreso, Evidencia, XP, Insignia',tg:'tdb'},
+      {id:'b08',l:'Implementar auth JWT: registro, login, refresh token, roles',tg:'tbe'},
+    ]},
+    {t:'Sprint 1 — Medios y PWA',items:[
+      {id:'b09',l:'Crear componente <VideoPlayer> con fallback a placeholder si el archivo no existe',tg:'tfe'},
+      {id:'b10',l:'Crear componente <Imagen360> con Pannellum para recorridos panorámicos',tg:'tfe'},
+      {id:'b11',l:'Lógica: si existe media/videos/zona1/[nombre].mp4 → reproducir, si no → placeholder',tg:'tfe'},
+      {id:'b12',l:'Configurar Service Worker y manifest.json para PWA',tg:'tfe'},
+      {id:'b13',l:'Implementar IndexedDB con Dexie.js para persistencia offline',tg:'tfe'},
+      {id:'b14',l:'Copiar placeholders institucionales a media/placeholders/',tg:'tcont'},
+    ]},
+    {t:'Sprint 2 — Componentes base',items:[
+      {id:'b15',l:'Crear <ZonaLayout> con barra de progreso, Chigui y navegación lateral',tg:'tfe'},
+      {id:'b16',l:'Crear <Chigui> con árbol de diálogos JSON configurable por zona y momento',tg:'tfe'},
+      {id:'b17',l:'Sistema de XP: hook useXP(), animación de puntos ganados',tg:'tfe'},
+      {id:'b18',l:'Sistema de insignias: hook useInsignias(), modal de desbloqueo animado',tg:'tfe'},
+      {id:'b19',l:'Crear <MapaFinca> con Leaflet, capas activables (agua, pasturas, infraestructura)',tg:'tfe'},
+      {id:'b20',l:'Componentes de formulario accesibles: <ChecklistItem>, <EscenarioDecision>',tg:'tfe'},
+      {id:'b21',l:'Pantalla de Login con selección de rol y redirección automática por perfil',tg:'tfe'},
+    ]}
+  ]},
+  {id:'f2',cls:'f2',n:'II',t:'Fase II — Desarrollo Iterativo (4 Zonas)',d:'16 semanas — 8 sprints',sp:[
+    {t:'Sprints 3-4 — ZONA 1: Diagnóstico',items:[
+      {id:'c01',l:'M1: pantalla "Misión salvar El Porvenir" + <VideoPlayer zona1_rap1_m1_video_01>',tg:'tfe'},
+      {id:'c02',l:'M1: chat simulado con mensaje de Don Esteban',tg:'tfe'},
+      {id:'c03',l:'M2: infografía interactiva ODS con elementos clicables',tg:'tfe'},
+      {id:'c04',l:'M3: 3 microprotocolos en tarjetas desplegables + 2 VideoPlayers',tg:'tfe'},
+      {id:'c05',l:'M3: cuestionario de verificación rápida (3 preguntas + feedback Chigui)',tg:'tfe'},
+      {id:'c06',l:'M4: simulador de inventario con drag & drop de categorías',tg:'tfe'},
+      {id:'c07',l:'M4: juego "Clasifica el hato" — 10 imágenes, cronómetro, puntaje',tg:'tfe'},
+      {id:'c08',l:'M4: checklist de infraestructura con íconos Bueno/Regular/Malo',tg:'tfe'},
+      {id:'c09',l:'M4: ejercicio de mapeo en <MapaFinca> con íconos arrastrables',tg:'tfe'},
+      {id:'c10',l:'M5: escenario "Registros extraviados" con 3 opciones y consecuencias',tg:'tfe'},
+      {id:'c11',l:'M5: evento crítico "Presión del propietario" con diálogo emergente',tg:'tfe'},
+      {id:'c12',l:'M6: generación automática Sección Diagnóstico del Plan Integral (JSON)',tg:'tfe'},
+      {id:'c13',l:'M6: rúbrica RAP 1 visible antes de enviar evidencia',tg:'tfe'},
+      {id:'c14',l:'M7: pantalla de resultados — XP +100, insignia "Diagnosticador Agudo"',tg:'tfe'},
+      {id:'c15',l:'API: endpoints CRUD inventario, infraestructura, progreso Zona 1',tg:'tbe'},
+    ]},
+    {t:'Sprints 5-6 — ZONA 2: Planeación',items:[
+      {id:'c16',l:'M1: video testimonio + mini-juego priorización con drag & drop',tg:'tfe'},
+      {id:'c17',l:'M3: 3 microprotocolos + videos + infografía costos de producción',tg:'tfe'},
+      {id:'c18',l:'M4: simulador de presupuesto dinámico con gráfico Recharts',tg:'tfe'},
+      {id:'c19',l:'M4: juego "Equilibra las finanzas" — 3 meses, actividades con costo/beneficio',tg:'tfe'},
+      {id:'c20',l:'M4: calendario sanitario arrastrable con validación de conflictos',tg:'tfe'},
+      {id:'c21',l:'M4: checklist de órdenes de trabajo (mínimo 3)',tg:'tfe'},
+      {id:'c22',l:'M5: escenario "Alza del concentrado" con simulación de consecuencias',tg:'tfe'},
+      {id:'c23',l:'M5: evento climático "Lluvias adelantadas"',tg:'tfe'},
+      {id:'c24',l:'M6: Sección Planeación del Plan Integral',tg:'tfe'},
+      {id:'c25',l:'M7: XP +150, insignia "Planificador Eficiente"',tg:'tfe'},
+      {id:'c26',l:'API: endpoints presupuesto, cronograma sanitario, órdenes de trabajo',tg:'tbe'},
+    ]},
+    {t:'Sprint 7 — ZONA 3: Analítica',items:[
+      {id:'c27',l:'M1: historia comparativa dos fincas + panel indicadores con alertas',tg:'tfe'},
+      {id:'c28',l:'M3: calculadora interactiva de indicadores (natalidad, mortalidad, GDP)',tg:'tfe'},
+      {id:'c29',l:'M4: simulador de indicadores con gráficos meta vs real',tg:'tfe'},
+      {id:'c30',l:'M4: juego "Detective de datos" — 3 gráficos con errores',tg:'tfe'},
+      {id:'c31',l:'M4: dashboard configurable — aprendiz elige 4 indicadores',tg:'tfe'},
+      {id:'c32',l:'M5: escenario "Mortalidad supera umbral" con opciones de diagnóstico',tg:'tfe'},
+      {id:'c33',l:'M6: Sección Analítica del Plan Integral',tg:'tfe'},
+      {id:'c34',l:'API: endpoints para registro de indicadores por período',tg:'tbe'},
+    ]},
+    {t:'Sprint 8 — ZONA 4 + Motor Documental',items:[
+      {id:'c35',l:'M4: simulador espina de pescado con causas arrastrables',tg:'tfe'},
+      {id:'c36',l:'M4: juego "Prioriza el correctivo" — matriz Eisenhower drag & drop',tg:'tfe'},
+      {id:'c37',l:'M4: formulario plan de mejora con validación SMART',tg:'tfe'},
+      {id:'c38',l:'M4: estudio de caso ramificado con simulación de resultados',tg:'tfe'},
+      {id:'c39',l:'M5: evento "Negociación con Don Esteban" — opciones de diálogo',tg:'tfe'},
+      {id:'c40',l:'M6: Sección Mejoramiento del Plan Integral',tg:'tfe'},
+      {id:'c41',l:'Motor documental: ensamblado final desde JSON de las 4 zonas',tg:'tfe'},
+      {id:'c42',l:'Motor documental: exportar PDF con jsPDF (diseño institucional SENA)',tg:'tfe'},
+      {id:'c43',l:'Motor documental: exportar Word con html-docx-js',tg:'tfe'},
+      {id:'c44',l:'Motor documental: exportar Excel datos numéricos con SheetJS',tg:'tfe'},
+      {id:'c45',l:'Cuestionario final integrador — 20 preguntas, 70% para aprobar',tg:'tfe'},
+    ]}
+  ]},
+  {id:'f3',cls:'f3',n:'III',t:'Fase III — Paneles y Eventos Dinámicos',d:'8 semanas — 4 sprints',sp:[
+    {t:'Sprints 9-10 — Panel Instructor',items:[
+      {id:'d01',l:'Pantalla principal: selector de ficha + dashboard de grupo',tg:'tfe'},
+      {id:'d02',l:'Tabla de aprendices: progreso, zona actual, XP, insignias, último acceso',tg:'tfe'},
+      {id:'d03',l:'Vista detalle individual: bitácora de decisiones, rúbricas, feedback',tg:'tfe'},
+      {id:'d04',l:'Visor de evidencias con anotaciones del instructor',tg:'tfe'},
+      {id:'d05',l:'Exportación Excel: tabla actual, detalle individual, calificaciones por ficha',tg:'tfe'},
+      {id:'d06',l:'Herramienta para activar eventos globales al grupo (sequía, brote, etc.)',tg:'tfe'},
+      {id:'d07',l:'Mensajería interna instructor-aprendiz (asincrónica)',tg:'tfe'},
+      {id:'d08',l:'API: endpoints seguimiento, calificaciones, exportación reportes',tg:'tbe'},
+    ]},
+    {t:'Sprint 11 — Panel Administrador',items:[
+      {id:'d09',l:'Gestión de usuarios: crear, editar, suspender, asignar roles',tg:'tfe'},
+      {id:'d10',l:'Gestión de fichas: crear fichas, asignar instructores, ver métricas',tg:'tfe'},
+      {id:'d11',l:'Dashboard técnico: total aprendices, fichas, uso de almacenamiento',tg:'tfe'},
+      {id:'d12',l:'Logs de auditoría: accesos, exportaciones, cambios',tg:'tfe'},
+      {id:'d13',l:'Reportes automáticos programados por correo (resumen semanal)',tg:'tbe'},
+    ]},
+    {t:'Sprint 12 — xAPI, Accesibilidad y Calidad',items:[
+      {id:'d14',l:'Implementar adaptador xAPI: declaraciones por cada interacción clave',tg:'tbe'},
+      {id:'d15',l:'Pruebas integración con Zajuna (xAPI o SCORM de respaldo)',tg:'tint'},
+      {id:'d16',l:'Auditoría WCAG 2.1 AA con axe-core',tg:'tux'},
+      {id:'d17',l:'Correcciones accesibilidad: contraste, teclado, ARIA labels',tg:'tux'},
+      {id:'d18',l:'Pruebas Lighthouse (objetivo >90 en todos los criterios)',tg:'tint'},
+      {id:'d19',l:'Pruebas offline: desconexión y sincronización al reconectar',tg:'tint'},
+    ]}
+  ]},
+  {id:'f4',cls:'f4',n:'IV',t:'Fase IV — Pilotaje y Despliegue',d:'4 semanas + ciclos continuos',sp:[
+    {t:'Pilotaje con grupo real',items:[
+      {id:'e01',l:'Seleccionar ficha piloto real (mínimo 10 aprendices + 1 instructor)',tg:'tint'},
+      {id:'e02',l:'Ejecutar pilotaje completo Zona 1 a Zona 4 con registro de incidencias',tg:'tint'},
+      {id:'e03',l:'Recolectar encuestas de experiencia (aprendices e instructor)',tg:'tint'},
+      {id:'e04',l:'Aplicar correcciones prioritarias derivadas del pilotaje',tg:'tfe'},
+      {id:'e05',l:'Capacitación de instructores: curso "Facilitador LVOGS" (20 h)',tg:'tcont'},
+    ]},
+    {t:'Despliegue y producción de medios',items:[
+      {id:'e06',l:'Deploy a servidor de producción con dominio SENA',tg:'tint'},
+      {id:'e07',l:'Monitoreo de rendimiento primeras 4 semanas',tg:'tint'},
+      {id:'e08',l:'Grabar y depositar videos Zona 1 (3 videos)',tg:'tcont'},
+      {id:'e09',l:'Grabar y depositar videos Zona 2 (3 videos)',tg:'tcont'},
+      {id:'e10',l:'Grabar y depositar videos Zona 3 (3 videos)',tg:'tcont'},
+      {id:'e11',l:'Grabar y depositar videos Zona 4 (3 videos)',tg:'tcont'},
+      {id:'e12',l:'Grabar y depositar videos transversales (4 videos)',tg:'tcont'},
+      {id:'e13',l:'Producir y depositar animaciones (6 archivos)',tg:'tcont'},
+      {id:'e14',l:'Capturar y depositar recorridos 360° (3 panorámicas)',tg:'tcont'},
+      {id:'e15',l:'Verificar que todos los medios carguen correctamente en producción',tg:'tint'},
+    ]}
+  ]}
+];
+
+const MEDIA=[
+  {z:'ZONA 1 — RAP 1',items:[
+    {f:'zona1_rap1_m1_video_01.mp4',r:'media/videos/zona1/',d:'2:00',desc:'Recorrido finca El Porvenir con problemas visibles'},
+    {f:'zona1_rap1_m3_video_01.mp4',r:'media/videos/zona1/',d:'3:30',desc:'Tutorial inventario ganadero sin errores'},
+    {f:'zona1_rap1_m3_video_02.mp4',r:'media/videos/zona1/',d:'2:45',desc:'Infraestructura: puntos críticos de revisión'},
+    {f:'zona1_rap1_m2_anim_01.mp4',r:'media/animaciones/zona1/',d:'0:45',desc:'Infografía animada ODS y ganadería sostenible'},
+    {f:'zona1_rap1_m4_anim_01.mp4',r:'media/animaciones/zona1/',d:'1:00',desc:'Demo simulador de inventario (screencapture)'},
+    {f:'zona1_rap1_m1_360_01.jpg',r:'media/recorridos360/',d:'—',desc:'Panorámica 360° Potrero La Esperanza'},
+    {f:'zona1_rap1_m1_360_02.jpg',r:'media/recorridos360/',d:'—',desc:'Panorámica 360° Corral de manejo deteriorado'},
+    {f:'zona1_rap1_m1_360_03.jpg',r:'media/recorridos360/',d:'—',desc:'Panorámica 360° Oficina con registros en desorden'},
+  ]},
+  {z:'ZONA 2 — RAP 2',items:[
+    {f:'zona2_rap2_m1_video_01.mp4',r:'media/videos/zona2/',d:'1:30',desc:'Testimonio: productor que perdió terneros por no planificar'},
+    {f:'zona2_rap2_m3_video_01.mp4',r:'media/videos/zona2/',d:'4:00',desc:'Tutorial presupuesto ganadero en 5 pasos'},
+    {f:'zona2_rap2_m3_video_02.mp4',r:'media/videos/zona2/',d:'3:00',desc:'Calendario sanitario: no te saltes una fecha'},
+    {f:'zona2_rap2_m2_anim_01.mp4',r:'media/animaciones/zona2/',d:'0:50',desc:'Rueda de la planeación ganadera — 4 ejes'},
+    {f:'zona2_rap2_m4_anim_01.mp4',r:'media/animaciones/zona2/',d:'1:00',desc:'Demo simulador de presupuesto (screencapture)'},
+  ]},
+  {z:'ZONA 3 — RAP 3',items:[
+    {f:'zona3_rap3_m1_video_01.mp4',r:'media/videos/zona3/',d:'2:00',desc:'Historia: dos fincas, igual inversión, resultados opuestos'},
+    {f:'zona3_rap3_m3_video_01.mp4',r:'media/videos/zona3/',d:'4:30',desc:'Interpretando tus indicadores ganaderos'},
+    {f:'zona3_rap3_m3_video_02.mp4',r:'media/videos/zona3/',d:'3:00',desc:'Dashboard ganadero: qué no puede faltar'},
+    {f:'zona3_rap3_m2_anim_01.mp4',r:'media/animaciones/zona3/',d:'0:45',desc:'Panel de indicadores con alertas visuales'},
+  ]},
+  {z:'ZONA 4 — RAP 4',items:[
+    {f:'zona4_rap4_m1_video_01.mp4',r:'media/videos/zona4/',d:'2:00',desc:'Testimonio: ganadero que logró certificación BPG'},
+    {f:'zona4_rap4_m3_video_01.mp4',r:'media/videos/zona4/',d:'4:00',desc:'Plan de mejora que realmente funciona'},
+    {f:'zona4_rap4_m3_video_02.mp4',r:'media/videos/zona4/',d:'3:00',desc:'Errores comunes al implementar correctivos'},
+    {f:'zona4_rap4_m2_anim_01.mp4',r:'media/animaciones/zona4/',d:'1:00',desc:'Ciclo PHVA en ganadería (animación)'},
+  ]},
+  {z:'TRANSVERSAL',items:[
+    {f:'transversal_onboarding_video_01.mp4',r:'media/videos/transversal/',d:'3:00',desc:'Bienvenida a LVOGS — rol del Gestor de Operaciones'},
+    {f:'transversal_chigui_presentacion.mp4',r:'media/videos/transversal/',d:'0:45',desc:'Animación de presentación de Chigui'},
+    {f:'transversal_motorDoc_demo.mp4',r:'media/videos/transversal/',d:'2:00',desc:'Demo del motor documental'},
+    {f:'transversal_instructor_tutorial.mp4',r:'media/videos/transversal/',d:'5:00',desc:'Tutorial para instructores — panel de seguimiento'},
+  ]},
+];
+
+function get(id){return localStorage.getItem('lv_'+id)==='1'}
+function renderFases(){
+  document.getElementById('fg').innerHTML=F.map(f=>{
+    const all=f.sp.flatMap(s=>s.items);
+    const done=all.filter(i=>get(i.id)).length;
+    const pct=all.length?Math.round(done/all.length*100):0;
+    return`<div class="fase ${f.cls}" id="F${f.id}">
+      <div class="fhdr" onclick="tog('${f.id}')">
+        <div class="fnum">${f.n}</div>
+        <div class="finfo"><h3>${f.t}</h3><p>${f.d}</p></div>
+        <div class="fstats">
+          <span id="fs${f.id}" style="color:var(--tx2)">${done}/${all.length}</span>
+          <div class="fbar"><div class="fbarfill" id="fb${f.id}" style="width:${pct}%"></div></div>
+          <span id="fp${f.id}">${pct}%</span>
+        </div>
+        <div class="ftog" id="ft${f.id}">▶</div>
+      </div>
+      <div class="fbody" id="fb2${f.id}">
+        ${f.sp.map(s=>`<div class="sprint"><div class="stitle">${s.t}</div>
+          ${s.items.map(i=>`<div class="ci${get(i.id)?' done':''}" id="row${i.id}">
+            <input type="checkbox" id="${i.id}"${get(i.id)?' checked':''} onchange="chk('${i.id}','${f.id}')">
+            <label for="${i.id}">${i.l}</label>
+            <span class="tag ${i.tg}">${i.tg.replace('t','').toUpperCase()}</span>
+          </div>`).join('')}
+        </div>`).join('')}
+      </div>
+    </div>`}).join('');
+}
+function renderMedia(){
+  document.getElementById('mc').innerHTML='<div class="msec">'+MEDIA.map(z=>`
+    <h3>${z.z}</h3>
+    <table><thead><tr><th>Estado</th><th>Archivo (nombre exacto)</th><th>Ruta</th><th>Dur.</th><th>Descripción</th></tr></thead>
+    <tbody>${z.items.map(i=>{
+      const dep=localStorage.getItem('med_'+i.f)==='1';
+      return`<tr><td><span class="dot ${dep?'dok':'dpend'}" title="${dep?'Depositado':'Pendiente'}"></span></td>
+        <td><span class="fn">${i.f}</span></td>
+        <td style="font-size:11px;color:var(--tx2)">${i.r}</td>
+        <td>${i.d}</td><td>${i.desc}</td></tr>`;
+    }).join('')}</tbody></table>`).join('')+'</div>';
+}
+function chk(id,fid){
+  const v=document.getElementById(id).checked;
+  localStorage.setItem('lv_'+id,v?'1':'0');
+  document.getElementById('row'+id).classList.toggle('done',v);
+  updStats();updFase(fid);
+}
+function updFase(fid){
+  const f=F.find(x=>x.id===fid);if(!f)return;
+  const all=f.sp.flatMap(s=>s.items);
+  const done=all.filter(i=>get(i.id)).length;
+  const pct=all.length?Math.round(done/all.length*100):0;
+  document.getElementById('fs'+fid).textContent=done+'/'+all.length;
+  document.getElementById('fb'+fid).style.width=pct+'%';
+  document.getElementById('fp'+fid).textContent=pct+'%';
+}
+function updStats(){
+  const all=F.flatMap(f=>f.sp.flatMap(s=>s.items));
+  const done=all.filter(i=>get(i.id)).length;
+  const pct=Math.round(done/all.length*100);
+  document.getElementById('sDone').textContent=done;
+  document.getElementById('sTotal').textContent=all.length;
+  document.getElementById('sPct').textContent=pct+'%';
+  document.getElementById('sPend').textContent=all.length-done;
+  document.getElementById('gb').style.width=pct+'%';
+  document.getElementById('gl').textContent=`Avance global: ${pct}% — ${done} de ${all.length} tareas completadas`;
+}
+function tog(id){
+  document.getElementById('fb2'+id).classList.toggle('op');
+  document.getElementById('ft'+id).classList.toggle('op');
+}
+function showTab(tab,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('sec-'+tab).classList.add('on');
+}
+function save(){
+  document.getElementById('sn').textContent='✓ Guardado — '+new Date().toLocaleString('es-CO');
+  setTimeout(()=>document.getElementById('sn').textContent='',4000);
+}
+renderFases();renderMedia();updStats();
+</script>
+</body>
+</html>

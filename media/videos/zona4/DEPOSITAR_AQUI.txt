@@ -1,0 +1,15 @@
+CARPETA DE MEDIOS — LVOGS
+========================
+
+Deposita aquí los archivos con el nombre EXACTO indicado en INVENTARIO_MEDIOS.md
+
+La plataforma detecta automáticamente los archivos.
+Si el archivo no existe, muestra el placeholder institucional.
+
+Convención de nombres:
+  {zona}_{rap}_{momento}_{tipo}_{numero}.{ext}
+
+Ejemplo:
+  zona1_rap1_m3_video_01.mp4
+
+Ver INVENTARIO_MEDIOS.md para el listado completo de nombres.

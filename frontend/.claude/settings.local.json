@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(npx vite *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5176)",
+      "Bash(node *)",
+      "Bash(npx playwright *)",
+      "Bash(npx @playwright/test --version)",
+      "Bash(where playwright *)",
+      "Read(//c/Users/lcquiroga/AppData/Roaming/npm/node_modules/**)",
+      "Read(//c/Users/lcquiroga/AppData/Local/npm-cache/**)",
+      "Bash(npm list *)",
+      "Bash(.venv/Scripts/python.exe -m uvicorn backend.src.main:app --port 8001 --reload)",
+      "Bash(curl -s http://localhost:8001/health)",
+      "Bash(pip install *)",
+      "Bash(\"F:/LABORATIRO VIRTUAL GANADERIA 2.0/.venv/Scripts/python.exe\" -c \"import uvicorn; print\\('uvicorn ok'\\)\")",
+      "Bash(\"F:/LABORATIRO VIRTUAL GANADERIA 2.0/.venv/Scripts/python.exe\" -c \"import fastapi; print\\('fastapi ok'\\)\")",
+      "Bash(\"F:/LABORATIRO VIRTUAL GANADERIA 2.0/.venv/Scripts/pip.exe\" install fastapi uvicorn[standard] python-multipart passlib[bcrypt] python-jose[cryptography] sqlalchemy pydantic[email] pydantic-settings python-dotenv)",
+      "Bash(Start-Sleep -Seconds 4)",
+      "Bash(Get-Content \"C:\\\\Users\\\\LCQUIR~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\F--LABORATIRO-VIRTUAL-GANADERIA-2-0-frontend\\\\6b784873-c411-41e5-ab07-e23f840148fe\\\\tasks\\\\bn3g19lpc.output\" -Tail 20)",
+      "Bash(curl -s http://localhost:5178/aprendiz)",
+      "Bash(dir *)",
+      "Bash(git -C \"F:\\\\LABORATIRO VIRTUAL GANADERIA 2.0\" status)",
+      "Bash(git *)"
+    ]
+  }
+}

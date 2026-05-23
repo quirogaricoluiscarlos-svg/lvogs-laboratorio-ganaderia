@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- shadcn/ui CSS variables ---- */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-lvogs-bg text-lvogs-gris;
+    min-height: 100vh;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Scrollbar personalizado */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-lvogs-gris-claro rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-gray-300; }
+}
+
+@layer components {
+  /* Botones */
+  .btn-primary {
+    @apply bg-sena-verde text-white px-5 py-2.5 rounded-lg font-medium text-sm
+           hover:bg-sena-verde-oscuro active:scale-95 transition-all duration-150
+           focus:outline-none focus:ring-2 focus:ring-sena-verde focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-lvogs-gris border border-gray-200 px-5 py-2.5 rounded-lg
+           font-medium text-sm hover:bg-lvogs-gris-claro active:scale-95
+           transition-all duration-150;
+  }
+
+  .btn-danger {
+    @apply bg-lvogs-rojo text-white px-5 py-2.5 rounded-lg font-medium text-sm
+           hover:opacity-90 active:scale-95 transition-all duration-150;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-xl border border-gray-100 shadow-card;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-card-hover transition-shadow duration-200 cursor-pointer;
+  }
+
+  /* Insignia / badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-verde   { @apply bg-sena-verde-claro text-sena-verde; }
+  .badge-tierra  { @apply bg-lvogs-tierra-claro text-lvogs-tierra; }
+  .badge-azul    { @apply bg-lvogs-azul-claro text-lvogs-azul; }
+  .badge-rojo    { @apply bg-lvogs-rojo-claro text-lvogs-rojo; }
+
+  /* Input estándar */
+  .input {
+    @apply w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm
+           focus:outline-none focus:ring-2 focus:ring-sena-verde focus:border-transparent
+           placeholder:text-gray-400 transition-all duration-150;
+  }
+
+  /* Zona header */
+  .zona-header {
+    @apply flex items-center gap-3 p-4 rounded-xl mb-4;
+  }
+
+  /* XP Counter */
+  .xp-counter {
+    @apply flex items-center gap-1.5 bg-yellow-50 border border-yellow-200
+           text-yellow-700 px-3 py-1 rounded-full text-sm font-semibold;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .animate-in { animation: fadeIn 0.3s ease-out; }
+}
